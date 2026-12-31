@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "obtained": {
+      "conditions": {
+        "template": "templock:sprint_upgrade_template"
+      },
+      "trigger": "templock:template_obtained"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.templock.sprint_upgrade_template.desc"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "id": "templock:sprint_upgrade_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "item.templock.sprint_upgrade_template"
+    }
+  },
+  "parent": "templock:group/mobility",
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

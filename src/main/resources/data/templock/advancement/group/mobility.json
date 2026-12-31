@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.templock.mobility.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "templock:yaw_look_action_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "domain.templock.mobility"
+    }
+  },
+  "parent": "templock:root",
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

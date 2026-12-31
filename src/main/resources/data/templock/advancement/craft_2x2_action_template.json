@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "obtained": {
+      "conditions": {
+        "template": "templock:craft_2x2_action_template"
+      },
+      "trigger": "templock:template_obtained"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.templock.craft_2x2_action_template.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "templock:craft_2x2_action_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "item.templock.craft_2x2_action_template"
+    }
+  },
+  "parent": "templock:group/crafting",
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

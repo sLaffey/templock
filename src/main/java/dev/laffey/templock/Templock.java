@@ -1,5 +1,6 @@
 package dev.laffey.templock;
 
+import dev.laffey.templock.advancement.TemplockAdvancements;
 import dev.laffey.templock.block.TemplockBlocks;
 import dev.laffey.templock.command.TemplockCommand;
 import dev.laffey.templock.component.TemplockComponents;
@@ -37,6 +38,7 @@ public class Templock implements ModInitializer {
 		OpenLoadoutPayload.register();
 		TemplockEvents.register();
 		TemplockLifecycle.register();
+		TemplockAdvancements.register();
 		TemplockMilestones.register();
 		TemplockLoot.register();
 		TemplockCommand.register();

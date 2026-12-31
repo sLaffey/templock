@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "obtained": {
+      "conditions": {
+        "template": "templock:workbench_upgrade_template"
+      },
+      "trigger": "templock:template_obtained"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.templock.workbench_upgrade_template.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "templock:workbench_upgrade_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "item.templock.workbench_upgrade_template"
+    }
+  },
+  "parent": "templock:group/crafting",
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

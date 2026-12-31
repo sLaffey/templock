@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.templock.harvest.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "templock:bare_hand_action_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "domain.templock.harvest"
+    }
+  },
+  "parent": "templock:root",
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

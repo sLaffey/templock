@@ -10,7 +10,11 @@
 import json
 import os
 import struct
+import sys
 import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_advancements import parse_definitions, parse_domains
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "templock")
@@ -131,6 +135,209 @@ ITEMS = [
 BLOCKS = [
     ("crude_smithing_table", "简易锻造台", "Crude Smithing Table"),
 ]
+
+# ---------------------------------------------------------------- 成就说明
+
+# 每枚具名模板的获取方式，格式 (中文, 英文)。授予内容、催化基底与产物、
+# 扩容前后槽位数由 gen_advancements 解析 TemplateRegistry.java 得到。
+ADVANCEMENT_OBTAIN = {
+    # 感知与机动域
+    "yaw_look_action_template": ("开局预装获得", "obtained as a starter template"),
+    "pitch_look_action_template": ("开局预装获得", "obtained as a starter template"),
+    "move_forward_action_template": ("开局预装获得", "obtained as a starter template"),
+    "move_strafe_action_template": (
+        "在累计向前行走 100 格的里程碑达成后获得",
+        "obtained from the milestone for walking 100 blocks forward",
+    ),
+    "jump_action_template": (
+        "在紧贴一格高方块持续按 W 满 3 秒的里程碑达成后获得",
+        "obtained from the milestone for pushing against a one-block ledge for 3 seconds",
+    ),
+    "sneak_action_template": (
+        "在从至少 3 格高处摔落并存活的里程碑达成后获得",
+        "obtained from the milestone for surviving a fall of at least 3 blocks",
+    ),
+    "free_look_action_template": (
+        "在锻造台用水平转向模板、垂直转向模板与木板合并获得",
+        "obtained by merging Yaw Look Template and Pitch Look Template with planks at a smithing table",
+    ),
+    "planar_move_action_template": (
+        "在锻造台用前进模板、侧移与后退模板与皮革或圆石合并获得",
+        "obtained by merging Move Forward Template and Strafe and Back Template with leather or cobblestone at a smithing table",
+    ),
+    "vertical_move_action_template": (
+        "在原版锻造台用跳跃模板、潜行模板与铁锭合并获得",
+        "obtained by merging Jump Template and Sneak Template with an iron ingot at a smithing table",
+    ),
+    "swift_move_action_template": (
+        "用疾跑升级模板将平面移动模板与糖晋升获得",
+        "obtained by promoting Planar Movement Template with Sprint Upgrade Template and sugar",
+    ),
+    "amphibious_move_action_template": (
+        "用游泳升级模板将立体机动模板与鳕鱼或海带晋升获得",
+        "obtained by promoting Vertical Movement Template with Swim Upgrade Template and cod or kelp",
+    ),
+    "aerial_move_action_template": (
+        "在末地船的战利品箱中获得",
+        "found in End Ship chests",
+    ),
+    # 采集与建造域
+    "bare_hand_action_template": ("开局预装获得", "obtained as a starter template"),
+    "place_block_action_template": (
+        "在首次合成木板的里程碑达成后获得",
+        "obtained from the milestone for crafting planks for the first time",
+    ),
+    "pickaxe_action_template": (
+        "在首次合成木镐的里程碑达成后获得",
+        "obtained from the milestone for crafting a wooden pickaxe for the first time",
+    ),
+    "axe_action_template": (
+        "在首次合成木斧的里程碑达成后获得",
+        "obtained from the milestone for crafting a wooden axe for the first time",
+    ),
+    "shovel_hoe_action_template": (
+        "在首次合成木锹或木锄的里程碑达成后获得",
+        "obtained from the milestone for crafting a wooden shovel or hoe for the first time",
+    ),
+    "all_tools_action_template": (
+        "在锻造台用覆盖空手破坏、镐、斧、锹锄权限的模板与铁锭合并获得",
+        "obtained by merging a template that covers bare-hand breaking, pickaxe, axe and shovel/hoe permissions with an iron ingot at a smithing table",
+    ),
+    "precision_build_action_template": (
+        "用环境交互升级模板将放置方块模板与红石粉晋升获得",
+        "obtained by promoting Place Block Template with Environment Upgrade Template and redstone",
+    ),
+    "master_excavation_action_template": (
+        "用高阶材质升级模板将全能工具模板与钻石晋升获得",
+        "obtained by promoting All Tools Template with High-Tier Material Upgrade Template and a diamond",
+    ),
+    # 合成与加工域
+    "craft_2x2_action_template": (
+        "在首次破坏并拾取原木的里程碑达成后获得",
+        "obtained from the milestone for breaking and picking up a log for the first time",
+    ),
+    "craft_3x3_action_template": (
+        "用工作台升级模板将背包合成模板与木板晋升获得",
+        "obtained by promoting Inventory Crafting Template with Workbench Upgrade Template and planks",
+    ),
+    "container_action_template": (
+        "在首次合成木箱的里程碑达成后获得",
+        "obtained from the milestone for crafting a chest for the first time",
+    ),
+    "smelting_action_template": (
+        "在累计挖掘 8 块圆石的里程碑达成后获得",
+        "obtained from the milestone for mining 8 cobblestone",
+    ),
+    "storage_process_action_template": (
+        "在原版锻造台用容器交互模板、熔炼加工模板与铁锭合并获得",
+        "obtained by merging Container Template and Smelting Template with an iron ingot at a smithing table",
+    ),
+    "arcane_craft_action_template": (
+        "用奥术升级模板将工作台合成模板与青金石晋升获得",
+        "obtained by promoting Workbench Crafting Template with Arcane Upgrade Template and lapis lazuli",
+    ),
+    # 生存与战斗域
+    "consume_action_template": (
+        "在饥饿值首次降到 16 以下的里程碑达成后获得",
+        "obtained from the milestone for hunger dropping below 16 for the first time",
+    ),
+    "sleep_action_template": (
+        "在首次进入夜晚或拾取羊毛的里程碑达成后获得",
+        "obtained from the milestone for entering night or picking up wool for the first time",
+    ),
+    "melee_action_template": (
+        "在首次受到生物攻击或合成木剑的里程碑达成后获得",
+        "obtained from the milestone for being hurt by a mob or crafting a wooden sword for the first time",
+    ),
+    "vital_sustenance_action_template": (
+        "在锻造台用进食饮水模板、睡眠重生模板与面包或苹果合并获得",
+        "obtained by merging Consume Template and Sleep Template with bread or an apple at a smithing table",
+    ),
+    "defense_offhand_action_template": (
+        "在首次合成盾牌或任意铁甲的里程碑达成后获得",
+        "obtained from the milestone for crafting a shield or any iron armor for the first time",
+    ),
+    "ranged_action_template": (
+        "在首次击杀骷髅的里程碑达成后获得，或从沙漠神殿的战利品箱中获得",
+        "obtained from the milestone for killing a skeleton for the first time, or from Desert Pyramid chests",
+    ),
+    "full_combat_action_template": (
+        "在原版锻造台用近战攻击模板、防护与副手模板、远程射击模板与钻石合并获得",
+        "obtained by merging Melee Template, Defense and Offhand Template and Ranged Template with a diamond at a smithing table",
+    ),
+    # 社交与维度域
+    "entity_interact_action_template": (
+        "从村庄宝箱中获得，或在首次靠近村民或马匹的里程碑达成后获得",
+        "found in Village chests, or obtained from the milestone for approaching a villager or horse for the first time",
+    ),
+    "nether_transit_action_template": (
+        "从废弃传送门宝箱中必定获得",
+        "guaranteed from Ruined Portal chests",
+    ),
+    "end_transit_action_template": (
+        "从下界要塞或猪灵堡垒的宝箱中获得",
+        "found in Nether Fortress or Bastion Remnant chests",
+    ),
+    "dimensional_transit_action_template": (
+        "在原版锻造台用下界通行模板、末地通行模板与哭泣的黑曜石合并获得",
+        "obtained by merging Nether Transit Template and End Transit Template with crying obsidian at a smithing table",
+    ),
+    # 升级催化模板
+    "workbench_upgrade_template": (
+        "在首次合成工作台的里程碑达成后获得",
+        "obtained from the milestone for crafting a crafting table for the first time",
+    ),
+    "sprint_upgrade_template": (
+        "从村庄或地牢的宝箱中获得",
+        "found in Village or Dungeon chests",
+    ),
+    "swim_upgrade_template": (
+        "从沉船或海底废墟的宝箱中获得",
+        "found in Shipwreck or Ocean Ruin chests",
+    ),
+    "environment_upgrade_template": (
+        "从地表遗迹宝箱中获得，或用 3 个铁桶与 1 个铁锭合成",
+        "found in surface ruin chests, or crafted from 3 buckets and 1 iron ingot",
+    ),
+    "high_tier_material_upgrade_template": (
+        "在首次挖到钻石的里程碑达成后获得，或从废弃矿井的宝箱中获得",
+        "obtained from the milestone for mining a diamond for the first time, or from Abandoned Mineshaft chests",
+    ),
+    "arcane_upgrade_template": (
+        "从要塞、下界要塞或女巫小屋的宝箱中获得",
+        "found in Stronghold, Nether Fortress or Witch Hut chests",
+    ),
+    # 槽位扩容模板与合成材料
+    "blank_slot_expansion_template": (
+        "在 3×3 工作台用 4 张纸、1 张皮革与 1 个铜锭合成获得",
+        "crafted in a 3×3 grid from 4 paper, 1 leather and 1 copper ingot",
+    ),
+    "blank_core": (
+        "在地牢、废弃矿井、下界要塞、猪灵堡垒、末地城或远古城市的宝箱中获得",
+        "found in Dungeon, Abandoned Mineshaft, Nether Fortress, Bastion Remnant, End City or Ancient City chests",
+    ),
+    "slot_expansion_iron_template": (
+        "在简易锻造台用空白扩容模板、铁块与铜块锻造获得",
+        "forged at a Crude Smithing Table from Blank Slot Expansion Template, an iron block and a copper block",
+    ),
+    "slot_expansion_diamond_template": (
+        "在原版锻造台用空白核心、钻石块与黑曜石锻造获得",
+        "forged at a Smithing Table from Blank Core, a diamond block and obsidian",
+    ),
+    "slot_expansion_nether_template": (
+        "在原版锻造台用空白核心、下界合金锭与烈焰棒锻造获得",
+        "forged at a Smithing Table from Blank Core, a netherite ingot and a blaze rod",
+    ),
+    "slot_expansion_end_template": (
+        "在原版锻造台用空白核心、潜影壳与下界之星锻造获得",
+        "forged at a Smithing Table from Blank Core, a shulker shell and a nether star",
+    ),
+}
+
+MATERIAL_ADVANCEMENT_GRANTS = {
+    "blank_slot_expansion_template": ("槽位扩容模板的合成材料", "Crafting material for slot expansion templates"),
+    "blank_core": ("高级槽位扩容模板的合成材料", "Crafting material for advanced slot expansion templates"),
+}
 
 # ---------------------------------------------------------------- 界面与提示文案
 
@@ -475,6 +682,52 @@ def generate_blocks():
         )
 
 
+def generate_advancement_lang(zh, en):
+    item_names = {key: (zh_name, en_name) for key, _kind, _tier, _domain, zh_name, en_name in ITEMS}
+    permission_names = {pid: (zh_name, en_name) for _domain, pid, zh_name, en_name in PERMISSIONS}
+
+    zh["advancement.templock.root.title"] = "模板锁"
+    en["advancement.templock.root.title"] = "Templock"
+    zh["advancement.templock.root.desc"] = "获得任意一枚模板。"
+    en["advancement.templock.root.desc"] = "Obtain any template."
+
+    for _enum, domain in parse_domains():
+        zh["advancement.templock." + domain + ".desc"] = "收集本功能域的全部模板。"
+        en["advancement.templock." + domain + ".desc"] = "Collect every template in this domain."
+
+    for definition in parse_definitions():
+        path = definition["path"]
+
+        if path not in ADVANCEMENT_OBTAIN:
+            raise AssertionError("缺少模板成就说明：" + path)
+
+        obtain_zh, obtain_en = ADVANCEMENT_OBTAIN[path]
+        kind = definition["kind"]
+
+        if kind == "action":
+            perms_zh = "、".join(permission_names[pid][0] for pid in definition["permissions"])
+            perms_en = ", ".join(permission_names[pid][1] for pid in definition["permissions"])
+            zh_text = f"装备后授予{perms_zh}；{obtain_zh}。"
+            en_text = f"Grants {perms_en}; {obtain_en}."
+        elif kind == "catalyst":
+            base_zh, base_en = item_names[definition["base"]]
+            result_zh, result_en = item_names[definition["result"]]
+            zh_text = f"在锻造台与{base_zh}配合晋升为{result_zh}；{obtain_zh}。"
+            en_text = f"Combine with {base_en} at a smithing table to promote it into {result_en}; {obtain_en}."
+        elif kind == "expansion":
+            zh_text = f"使用后槽位从 {definition['expansion_from']} 扩到 {definition['expansion_to']}；{obtain_zh}。"
+            en_text = f"Use to expand slots from {definition['expansion_from']} to {definition['expansion_to']}; {obtain_en}."
+        elif kind == "material":
+            grant_zh, grant_en = MATERIAL_ADVANCEMENT_GRANTS[path]
+            zh_text = f"{grant_zh}；{obtain_zh}。"
+            en_text = f"{grant_en}; {obtain_en}."
+        else:
+            raise AssertionError("未知的模板种类：" + kind)
+
+        zh["advancement.templock." + path + ".desc"] = zh_text
+        en["advancement.templock." + path + ".desc"] = en_text
+
+
 def generate_lang():
     zh = {}
     en = {}
@@ -493,6 +746,7 @@ def generate_lang():
     for key, (zh_text, en_text) in UI.items():
         zh[key] = zh_text
         en[key] = en_text
+    generate_advancement_lang(zh, en)
     write_json(os.path.join(ASSETS, "lang", "zh_cn.json"), dict(sorted(zh.items())))
     write_json(os.path.join(ASSETS, "lang", "en_us.json"), dict(sorted(en.items())))
 

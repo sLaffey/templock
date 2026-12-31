@@ -261,3 +261,14 @@ Templock 把玩家可执行的动作拆成 35 项权限，每项权限由一类�
 - 末地折跃门也是传送门，但不在拦截范围内。
 - 装配界面的待领取列表一次显示前 5 项，超出部分显示数量。
 - 复合模板在配方中按阶位参与复制，产出两份。
+
+## 15. 成就
+
+每枚具名模板对应一个成就，达成条件是玩家拥有该模板，位置包括装配槽位、待领取列表与背包。
+
+- `TemplateObtainedTrigger` 继承 `SimpleCriterionTrigger`，条件字段 `template` 为可选的模板标识，省略时匹配任意具名模板（供根成就使用）。触发器以 `templock:template_obtained` 注册到 `BuiltInRegistries.TRIGGER_TYPES`。
+- `TemplockAdvancements.register()` 在模组初始化时注册触发器，并监听服务端 tick 结束事件：每 20 tick 遍历在线玩家，跳过旁观者（创造模式照常），从槽位、待领取列表与 36 格背包中收集具名模板并逐一触发。复合模板没有固定定义，不参与成就。不保存"已授予"状态，由原版成就系统判定与去重。
+- 成就数据位于 `data/templock/advancement/`，共 55 个文件：根成就 `templock:root`、五个功能域分组节点 `templock:group/<域>` 与 49 枚具名模板各一。分组节点只作展示，条件使用 `minecraft:impossible`。动作与催化模板挂在所属域分组下，材料与扩容模板挂在根节点下。
+- 边框按阶位：T0、T1 为 `task`，T2 为 `challenge`，T3 为 `goal`。仅 T3 模板开启 `announce_to_chat`；全部 `hidden` 为 false、`show_toast` 为 true。根成就使用原版 `minecraft:gui/advancements/backgrounds/stone` 背景，其余节点不带背景。
+- 图标为模板物品，标题复用物品名 `item.templock.<路径>` 或功能域名 `domain.templock.<域>`，说明文字使用 `advancement.templock.<路径>.desc` 等键。数据文件由 `tools/gen_advancements.py` 生成，该脚本直接解析 `TemplateRegistry.java` 的模板清单、阶位、功能域、催化与扩容字段；说明语言键在 `tools/gen_assets.py` 中生成。
+- 成就数据是普通数据包文件，整合包可以直接覆盖。

@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.templock.crafting.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "templock:craft_2x2_action_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "domain.templock.crafting"
+    }
+  },
+  "parent": "templock:root",
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

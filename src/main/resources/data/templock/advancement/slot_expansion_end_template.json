@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "obtained": {
+      "conditions": {
+        "template": "templock:slot_expansion_end_template"
+      },
+      "trigger": "templock:template_obtained"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.templock.slot_expansion_end_template.desc"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "id": "templock:slot_expansion_end_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "item.templock.slot_expansion_end_template"
+    }
+  },
+  "parent": "templock:root",
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

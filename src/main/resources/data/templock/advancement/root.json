@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "obtained": {
+      "trigger": "templock:template_obtained"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "translate": "advancement.templock.root.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "templock:composite_action_template"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.templock.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}
