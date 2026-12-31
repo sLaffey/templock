@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "dev.laffey.templock.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractContainerMenuMixin",
+		"EntityPortalMixin",
+		"InventoryMenuMixin",
+		"ServerGamePacketListenerImplMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

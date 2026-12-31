@@ -1,0 +1,12 @@
+{
+  "type": "templock:merge",
+  "template_a": "templock:move_forward_action_template",
+  "template_b": "templock:move_strafe_action_template",
+  "addition": [
+    "minecraft:leather",
+    "minecraft:cobblestone"
+  ],
+  "result": {
+    "id": "templock:planar_move_action_template"
+  }
+}

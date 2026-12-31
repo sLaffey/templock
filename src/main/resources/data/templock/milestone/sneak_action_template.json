@@ -1,0 +1,9 @@
+{
+  "template": "templock:sneak_action_template",
+  "conditions": [
+    {
+      "type": "fall_survive",
+      "distance": 3
+    }
+  ]
+}

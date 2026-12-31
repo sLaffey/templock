@@ -1,0 +1,9 @@
+{
+  "type": "templock:merge",
+  "template_a": "templock:jump_action_template",
+  "template_b": "templock:sneak_action_template",
+  "addition": "minecraft:iron_ingot",
+  "result": {
+    "id": "templock:vertical_move_action_template"
+  }
+}

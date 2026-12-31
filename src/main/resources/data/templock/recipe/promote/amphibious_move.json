@@ -1,0 +1,12 @@
+{
+  "type": "templock:promote",
+  "catalyst": "templock:swim_upgrade_template",
+  "base": "templock:vertical_move_action_template",
+  "addition": [
+    "minecraft:cod",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "templock:amphibious_move_action_template"
+  }
+}

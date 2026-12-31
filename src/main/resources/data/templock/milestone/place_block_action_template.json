@@ -1,0 +1,11 @@
+{
+  "template": "templock:place_block_action_template",
+  "conditions": [
+    {
+      "type": "craft",
+      "items": [
+        "#minecraft:planks"
+      ]
+    }
+  ]
+}

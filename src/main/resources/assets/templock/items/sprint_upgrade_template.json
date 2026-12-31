@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "templock:item/sprint_upgrade_template"
+  }
+}

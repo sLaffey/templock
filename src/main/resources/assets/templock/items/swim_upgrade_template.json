@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "templock:item/swim_upgrade_template"
+  }
+}

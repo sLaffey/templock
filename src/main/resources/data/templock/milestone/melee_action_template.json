@@ -1,0 +1,14 @@
+{
+  "template": "templock:melee_action_template",
+  "conditions": [
+    {
+      "type": "hurt_by_mob"
+    },
+    {
+      "type": "craft",
+      "items": [
+        "minecraft:wooden_sword"
+      ]
+    }
+  ]
+}

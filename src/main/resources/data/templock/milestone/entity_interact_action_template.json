@@ -1,0 +1,13 @@
+{
+  "template": "templock:entity_interact_action_template",
+  "conditions": [
+    {
+      "type": "near_entity",
+      "entities": [
+        "minecraft:villager",
+        "minecraft:horse"
+      ],
+      "radius": 8
+    }
+  ]
+}

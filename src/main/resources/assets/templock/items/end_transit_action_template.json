@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "templock:item/end_transit_action_template"
+  }
+}

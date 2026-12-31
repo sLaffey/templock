@@ -1,0 +1,11 @@
+{
+  "template": "templock:craft_2x2_action_template",
+  "conditions": [
+    {
+      "type": "pickup",
+      "items": [
+        "#minecraft:logs"
+      ]
+    }
+  ]
+}

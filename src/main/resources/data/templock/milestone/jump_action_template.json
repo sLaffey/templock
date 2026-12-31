@@ -1,0 +1,9 @@
+{
+  "template": "templock:jump_action_template",
+  "conditions": [
+    {
+      "type": "push_against_block",
+      "seconds": 3
+    }
+  ]
+}

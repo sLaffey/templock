@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# 需求与设计草稿目录（不纳入版本管理）
+prompt/
+
+# Fabric 运行目录
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 系统文件
+.DS_Store

@@ -1,0 +1,9 @@
+{
+  "type": "templock:expand",
+  "material": "templock:blank_slot_expansion_template",
+  "base": "minecraft:iron_block",
+  "addition": "minecraft:copper_block",
+  "result": {
+    "id": "templock:slot_expansion_iron_template"
+  }
+}

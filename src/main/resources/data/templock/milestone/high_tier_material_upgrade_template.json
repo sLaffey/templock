@@ -1,0 +1,13 @@
+{
+  "template": "templock:high_tier_material_upgrade_template",
+  "conditions": [
+    {
+      "type": "mine_count",
+      "blocks": [
+        "minecraft:diamond_ore",
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "count": 1
+    }
+  ]
+}

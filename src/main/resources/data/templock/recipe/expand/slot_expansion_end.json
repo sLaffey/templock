@@ -1,0 +1,9 @@
+{
+  "type": "templock:expand",
+  "material": "templock:blank_core",
+  "base": "minecraft:shulker_shell",
+  "addition": "minecraft:nether_star",
+  "result": {
+    "id": "templock:slot_expansion_end_template"
+  }
+}

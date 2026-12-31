@@ -1,0 +1,11 @@
+{
+  "template": "templock:container_action_template",
+  "conditions": [
+    {
+      "type": "craft",
+      "items": [
+        "minecraft:chest"
+      ]
+    }
+  ]
+}

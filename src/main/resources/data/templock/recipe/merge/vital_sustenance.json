@@ -1,0 +1,12 @@
+{
+  "type": "templock:merge",
+  "template_a": "templock:consume_action_template",
+  "template_b": "templock:sleep_action_template",
+  "addition": [
+    "minecraft:bread",
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "templock:vital_sustenance_action_template"
+  }
+}

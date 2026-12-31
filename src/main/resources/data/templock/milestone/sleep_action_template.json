@@ -1,0 +1,11 @@
+{
+  "template": "templock:sleep_action_template",
+  "conditions": [
+    {
+      "type": "night_or_pickup",
+      "items": [
+        "#minecraft:wool"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "templock:merge",
+  "template_a": {
+    "permissions": [
+      "templock:action/survival/melee",
+      "templock:action/survival/armor_offhand_shield"
+    ]
+  },
+  "template_b": {
+    "permissions": [
+      "templock:action/survival/ranged"
+    ]
+  },
+  "addition": "minecraft:diamond",
+  "result": {
+    "id": "templock:full_combat_action_template"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "template": "templock:consume_action_template",
+  "conditions": [
+    {
+      "type": "hunger_below",
+      "level": 16
+    }
+  ]
+}

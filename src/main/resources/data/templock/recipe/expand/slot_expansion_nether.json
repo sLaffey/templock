@@ -1,0 +1,9 @@
+{
+  "type": "templock:expand",
+  "material": "templock:blank_core",
+  "base": "minecraft:netherite_ingot",
+  "addition": "minecraft:blaze_rod",
+  "result": {
+    "id": "templock:slot_expansion_nether_template"
+  }
+}

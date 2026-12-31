@@ -1,0 +1,9 @@
+{
+  "type": "templock:promote",
+  "catalyst": "templock:workbench_upgrade_template",
+  "base": "templock:craft_2x2_action_template",
+  "addition": "minecraft:oak_planks",
+  "result": {
+    "id": "templock:craft_3x3_action_template"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "template": "templock:shovel_hoe_action_template",
+  "conditions": [
+    {
+      "type": "craft",
+      "items": [
+        "minecraft:wooden_shovel",
+        "minecraft:wooden_hoe"
+      ]
+    }
+  ]
+}

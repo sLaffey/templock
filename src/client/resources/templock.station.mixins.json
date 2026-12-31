@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "dev.laffey.templock.client.station.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MenuScreensMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

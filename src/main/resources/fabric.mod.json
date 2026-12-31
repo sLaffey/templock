@@ -1,0 +1,56 @@
+{
+	"schemaVersion": 1,
+	"id": "templock",
+	"version": "${version}",
+	"name": "Templock",
+	"description": "Every action needs a template: a slot-limited action permission system.",
+	"authors": [
+		"sLaffey"
+	],
+	"contact": {
+		"homepage": "https://github.com/sLaffey/templock",
+		"sources": "https://github.com/sLaffey/templock"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.laffey.templock.Templock"
+		],
+		"client": [
+			"dev.laffey.templock.client.TemplockClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "templock.mixins.json",
+			"environment": "*"
+		},
+		{
+			"config": "templock.lifecycle.mixins.json",
+			"environment": "*"
+		},
+		{
+			"config": "templock.recipe.mixins.json",
+			"environment": "*"
+		},
+		{
+			"config": "templock.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "templock.gui.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "templock.station.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_version_range}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

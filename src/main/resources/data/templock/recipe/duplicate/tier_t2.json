@@ -1,0 +1,15 @@
+{
+  "type": "templock:duplicate",
+  "catalyst": [
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot"
+  ],
+  "base": [
+    "minecraft:stone_bricks",
+    "minecraft:iron_block"
+  ],
+  "tiers": [
+    "t2"
+  ],
+  "result_count": 2
+}

@@ -1,0 +1,9 @@
+{
+  "type": "templock:merge",
+  "template_a": "templock:nether_transit_action_template",
+  "template_b": "templock:end_transit_action_template",
+  "addition": "minecraft:crying_obsidian",
+  "result": {
+    "id": "templock:dimensional_transit_action_template"
+  }
+}

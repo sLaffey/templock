@@ -1,0 +1,13 @@
+{
+  "type": "templock:duplicate",
+  "catalyst": "minecraft:diamond",
+  "base": [
+    "minecraft:blackstone",
+    "minecraft:end_stone",
+    "minecraft:deepslate"
+  ],
+  "tiers": [
+    "t3"
+  ],
+  "result_count": 2
+}

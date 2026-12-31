@@ -1,0 +1,9 @@
+{
+  "type": "templock:promote",
+  "catalyst": "templock:environment_upgrade_template",
+  "base": "templock:place_block_action_template",
+  "addition": "minecraft:redstone",
+  "result": {
+    "id": "templock:precision_build_action_template"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "templock:block/crude_smithing_table_bottom",
+    "east": "templock:block/crude_smithing_table_side",
+    "north": "templock:block/crude_smithing_table_side",
+    "particle": "templock:block/crude_smithing_table_side",
+    "south": "templock:block/crude_smithing_table_side",
+    "up": "templock:block/crude_smithing_table_top",
+    "west": "templock:block/crude_smithing_table_side"
+  }
+}

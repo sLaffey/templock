@@ -1,0 +1,9 @@
+{
+  "template": "templock:move_strafe_action_template",
+  "conditions": [
+    {
+      "type": "walk_forward",
+      "distance": 100
+    }
+  ]
+}

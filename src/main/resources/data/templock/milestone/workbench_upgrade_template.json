@@ -1,0 +1,11 @@
+{
+  "template": "templock:workbench_upgrade_template",
+  "conditions": [
+    {
+      "type": "craft",
+      "items": [
+        "minecraft:crafting_table"
+      ]
+    }
+  ]
+}

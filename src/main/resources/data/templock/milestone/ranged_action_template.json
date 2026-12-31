@@ -1,0 +1,11 @@
+{
+  "template": "templock:ranged_action_template",
+  "conditions": [
+    {
+      "type": "kill",
+      "entities": [
+        "minecraft:skeleton"
+      ]
+    }
+  ]
+}

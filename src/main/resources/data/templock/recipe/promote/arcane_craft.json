@@ -1,0 +1,9 @@
+{
+  "type": "templock:promote",
+  "catalyst": "templock:arcane_upgrade_template",
+  "base": "templock:craft_3x3_action_template",
+  "addition": "minecraft:lapis_lazuli",
+  "result": {
+    "id": "templock:arcane_craft_action_template"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "templock:merge",
+  "template_a": "templock:container_action_template",
+  "template_b": "templock:smelting_action_template",
+  "addition": "minecraft:iron_ingot",
+  "result": {
+    "id": "templock:storage_process_action_template"
+  }
+}

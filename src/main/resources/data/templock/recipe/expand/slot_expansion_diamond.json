@@ -1,0 +1,9 @@
+{
+  "type": "templock:expand",
+  "material": "templock:blank_core",
+  "base": "minecraft:diamond_block",
+  "addition": "minecraft:obsidian",
+  "result": {
+    "id": "templock:slot_expansion_diamond_template"
+  }
+}

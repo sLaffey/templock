@@ -1,0 +1,13 @@
+{
+  "template": "templock:smelting_action_template",
+  "conditions": [
+    {
+      "type": "mine_count",
+      "blocks": [
+        "minecraft:stone",
+        "minecraft:cobblestone"
+      ],
+      "count": 8
+    }
+  ]
+}

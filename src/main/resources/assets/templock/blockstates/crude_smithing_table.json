@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "templock:block/crude_smithing_table"
+    }
+  }
+}

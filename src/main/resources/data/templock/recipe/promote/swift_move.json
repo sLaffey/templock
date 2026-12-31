@@ -1,0 +1,9 @@
+{
+  "type": "templock:promote",
+  "catalyst": "templock:sprint_upgrade_template",
+  "base": "templock:planar_move_action_template",
+  "addition": "minecraft:sugar",
+  "result": {
+    "id": "templock:swift_move_action_template"
+  }
+}

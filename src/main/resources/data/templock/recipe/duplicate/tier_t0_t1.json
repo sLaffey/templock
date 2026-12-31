@@ -1,0 +1,13 @@
+{
+  "type": "templock:duplicate",
+  "catalyst": "#templock:duplicate_t0_t1_catalyst",
+  "base": [
+    "minecraft:dirt",
+    "minecraft:cobblestone"
+  ],
+  "tiers": [
+    "t0",
+    "t1"
+  ],
+  "result_count": 2
+}

@@ -1,0 +1,9 @@
+{
+  "type": "templock:merge",
+  "template_a": "templock:yaw_look_action_template",
+  "template_b": "templock:pitch_look_action_template",
+  "addition": "#minecraft:planks",
+  "result": {
+    "id": "templock:free_look_action_template"
+  }
+}

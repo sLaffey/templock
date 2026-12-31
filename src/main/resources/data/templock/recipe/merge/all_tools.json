@@ -1,0 +1,15 @@
+{
+  "type": "templock:merge",
+  "template_a": {
+    "permissions": [
+      "templock:action/harvest/break_bare_hand",
+      "templock:action/harvest/tool_pickaxe_low",
+      "templock:action/harvest/tool_axe_low",
+      "templock:action/harvest/tool_shovel_hoe_low"
+    ]
+  },
+  "addition": "minecraft:iron_ingot",
+  "result": {
+    "id": "templock:all_tools_action_template"
+  }
+}

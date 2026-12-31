@@ -1,0 +1,9 @@
+{
+  "type": "templock:promote",
+  "catalyst": "templock:high_tier_material_upgrade_template",
+  "base": "templock:all_tools_action_template",
+  "addition": "minecraft:diamond",
+  "result": {
+    "id": "templock:master_excavation_action_template"
+  }
+}
